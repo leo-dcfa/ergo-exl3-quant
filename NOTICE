@@ -1,0 +1,25 @@
+An EXL3 quant of Amazon Ergo at 2.5 bits per weight, made and measured from scratch
+Copyright 2026 Leo Alves
+
+This project's own scripts and documentation are licensed under the Apache License, Version 2.0 (see LICENSE). If you
+redistribute this project or a modified version of it, keep this NOTICE file and state what you changed
+(Apache-2.0, section 4).
+
+This project builds on third-party work that keeps its own licence:
+
+exllamav3
+  https://github.com/turboderp-org/exllamav3
+  MIT License, Copyright (c) 2025 Turboderp.
+  The Dockerfile builds exllamav3 at a pinned commit. The scripts import its quantiser and its EXL3 layer as a
+  library; none of its source is copied into this repository.
+
+transformers
+  https://github.com/huggingface/transformers
+  Apache License 2.0, Copyright The HuggingFace Team.
+  ergo_stream.py and ergo_convert.py reimplement the forward pass of its modeling_ergo.py for the MXFP8 checkpoint's
+  own tensor layout; none of its source is copied into this repository.
+
+Ergo
+  https://huggingface.co/Amazon-FMR/Ergo
+  Amazon Ergo Open-Weights License. No weights are part of this repository. The files under results/ are
+  measurements of the model, not parts of it.

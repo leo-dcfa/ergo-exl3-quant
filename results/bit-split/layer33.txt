@@ -1,0 +1,25 @@
+experts measured: 8  calibration rows per expert: [232, 2403, 4564, 6626, 9100, 12577, 19632, 41548]
+up    K=2: bpw 2.006  proxy_err 0.00898  weight rel err 0.3066  seconds 15.5
+up    K=3: bpw 3.006  proxy_err 0.00222  weight rel err 0.1550  seconds 10.2
+up    K=4: bpw 4.006  proxy_err 0.00057  weight rel err 0.0785  seconds 9.8
+down  K=2: bpw 2.006  proxy_err 0.00032  weight rel err 0.2791  seconds 13.7
+down  K=3: bpw 3.006  proxy_err 0.00008  weight rel err 0.1413  seconds 8.5
+down  K=4: bpw 4.006  proxy_err 0.00002  weight rel err 0.0721  seconds 8.1
+output relative error on held-out rows (mean over experts | rare half | busy half)
+  u2d2     0.1799 | 0.2088 | 0.1509
+  u2d3     0.1511 | 0.1741 | 0.1282
+  u2d4     0.1424 | 0.1635 | 0.1213
+  u2dref   0.1395 | 0.1597 | 0.1193
+  u3d2     0.1361 | 0.1603 | 0.1118
+  u3d3     0.0917 | 0.1072 | 0.0762
+  u3d4     0.0763 | 0.0885 | 0.0641
+  u3dref   0.0701 | 0.0808 | 0.0594
+  u4d2     0.1222 | 0.1447 | 0.0996
+  u4d3     0.0690 | 0.0814 | 0.0565
+  u4d4     0.0464 | 0.0542 | 0.0386
+  u4dref   0.0352 | 0.0405 | 0.0298
+  urefd2   0.1172 | 0.1392 | 0.0952
+  urefd3   0.0591 | 0.0703 | 0.0480
+  urefd4   0.0302 | 0.0357 | 0.0246
+quantising time: 22.0 s per expert (up + down) -> 98.4 GPU-hours for all 16,128 experts, 24.6 h on four nodes
+first matrix extras: {'tag': 'stock', 'matrix': 'up', 'K': 2, 'hess': 'routed', 'seconds': 15.16, 'proxy_err': 0.00024973015234216344, 'bpw': 2.0059, 'weight_rel_err': 0.27884140610694885, 'unpack_seconds': 0.0232, 'pack_roundtrip_rel_diff': 0.0005572743830271065, 'pack_tensors': {'suh': [[8192], 'torch.float16'], 'svh': [[4096], 'torch.float16'], 'trellis': [[512, 256, 32], 'torch.int16'], 'mul1': [[], 'torch.int32']}, 'exl3_forward_ms_1row': 0.156, 'fp16_matmul_ms_1row': 0.659, 'exl3_forward_ms_16row': 0.172, 'fp16_matmul_ms_16row': 0.67}

@@ -1,0 +1,32 @@
+/w/ergo_stream.py:34: RuntimeWarning: overflow encountered in cast
+  E8M0 = np.ldexp(np.float64(1.0), np.arange(256) - 127).astype(np.float32)  # 2^(b-127); 255 is NaN in the spec
+/w/ergo_diag.py:20: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  X0 = torch.from_numpy(np.ascontiguousarray(np.load(a.x_in, mmap_mode="r")[:n])).to(DEV).float(); assert X0.shape[0] == n
+05:03:27 43359 tokens from /w/out/fwd-cal/x_before_L32.npy
+05:04:17 reference again    hidden error after the layer: pooled 0.0000 | per token mean 0.0000 median 0.0000 p90 0.0000 p99 0.0000 max 0.0000
+05:04:35 quantised: attn    hidden error after the layer: pooled 0.0017 | per token mean 0.0021 median 0.0016 p90 0.0023 p99 0.0196 max 0.1401
+05:04:54 quantised: shared  hidden error after the layer: pooled 0.0006 | per token mean 0.0014 median 0.0014 p90 0.0018 p99 0.0022 max 0.0031
+05:05:19 quantised: up      hidden error after the layer: pooled 0.0029 | per token mean 0.0065 median 0.0065 p90 0.0091 p99 0.0118 max 0.0195
+05:05:43 quantised: down    hidden error after the layer: pooled 0.0072 | per token mean 0.0158 median 0.0157 p90 0.0217 p99 0.0277 max 0.0448
+05:06:09 quantised: experts hidden error after the layer: pooled 0.0078 | per token mean 0.0171 median 0.0170 p90 0.0234 p99 0.0297 max 0.0472
+05:06:35 quantised: everything hidden error after the layer: pooled 0.0080 | per token mean 0.0175 median 0.0172 p90 0.0239 p99 0.0325 max 0.1414
+05:06:38 experts-only error by expert (mean error of the held-out tokens routed to it); layer mean 0.0171
+05:06:38   expert 106: token err 0.0234  held-out tokens      1  cal rows   1686  own-stats share 1.0  proxy up 3.41e-04 down 1.46e-03
+05:06:38   expert 205: token err 0.0228  held-out tokens      2  cal rows    508  own-stats share 0.67  proxy up 1.17e-03 down 1.76e-04
+05:06:38   expert  32: token err 0.0224  held-out tokens      3  cal rows    471  own-stats share 0.653  proxy up 1.48e-03 down 5.78e-04
+05:06:38   expert  23: token err 0.0215  held-out tokens   1177  cal rows   8071  own-stats share 1.0  proxy up 1.27e-03 down 4.88e-03
+05:06:38   expert 189: token err 0.0210  held-out tokens    199  cal rows   4758  own-stats share 1.0  proxy up 9.78e-04 down 5.30e-05
+05:06:38   expert 235: token err 0.0209  held-out tokens      3  cal rows   2311  own-stats share 1.0  proxy up 3.93e-04 down 9.04e-05
+05:06:38   expert  99: token err 0.0208  held-out tokens    456  cal rows   8392  own-stats share 1.0  proxy up 1.05e-03 down 4.55e-03
+05:06:38   expert 145: token err 0.0207  held-out tokens      6  cal rows   1629  own-stats share 1.0  proxy up 3.00e-04 down 1.45e-04
+05:06:38   expert  35: token err 0.0201  held-out tokens   1144  cal rows   3585  own-stats share 1.0  proxy up 7.08e-04 down 4.34e-03
+05:06:38   expert 158: token err 0.0201  held-out tokens     17  cal rows   3461  own-stats share 1.0  proxy up 4.83e-04 down 1.76e-04
+05:06:38   expert 250: token err 0.0201  held-out tokens     23  cal rows    369  own-stats share 0.596  proxy up 1.32e-03 down 4.32e-04
+05:06:38   expert 170: token err 0.0201  held-out tokens   3231  cal rows   9108  own-stats share 1.0  proxy up 1.09e-03 down 2.63e-03
+05:06:38   expert  87: token err 0.0200  held-out tokens    336  cal rows  15277  own-stats share 1.0  proxy up 9.74e-04 down 2.61e-04
+05:06:38   expert 142: token err 0.0200  held-out tokens   2193  cal rows  31145  own-stats share 1.0  proxy up 3.20e-03 down 6.83e-03
+05:06:38   expert  76: token err 0.0032  held-out tokens    472  cal rows   4914  own-stats share 1.0  proxy up 3.44e-04 down 5.97e-04
+05:06:38   expert 131: token err 0.0000  held-out tokens      0  cal rows    439  own-stats share 0.637  proxy up 1.10e-03 down 2.23e-04
+05:06:38   expert   3: token err 0.0000  held-out tokens      0  cal rows   1196  own-stats share 1.0  proxy up 2.26e-04 down 9.76e-04
+05:06:38 experts most often seen by the 2,000 worst tokens: 89 (1752), 198 (861), 118 (504), 173 (459), 45 (378), 170 (366), 91 (365), 105 (350), 67 (333), 55 (311), 166 (309), 143 (271)
+05:06:38 fallback experts: [5, 20, 39, 202, 229]; blended experts: [32, 111, 112, 131, 183, 202, 205, 250, 255]

@@ -1,0 +1,31 @@
+experts measured: 16  calibration rows per expert: [1781, 3593, 4234, 5081, 5895, 6437, 7163, 7825, 8242, 9489, 10577, 11829, 13394, 15532, 20108, 146269]
+up    K=2: bpw 2.006  proxy_err 0.00025  weight rel err 0.2944  seconds 8.5
+up    K=3: bpw 3.006  proxy_err 0.00006  weight rel err 0.1476  seconds 6.4
+up    K=4: bpw 4.006  proxy_err 0.00001  weight rel err 0.0754  seconds 6.0
+down  K=2: bpw 2.006  proxy_err 0.00062  weight rel err 0.2465  seconds 7.3
+down  K=3: bpw 3.006  proxy_err 0.00015  weight rel err 0.1256  seconds 4.7
+down  K=4: bpw 4.006  proxy_err 0.00004  weight rel err 0.0793  seconds 4.2
+output relative error on held-out rows (mean over experts | rare half | busy half) | extrapolated total KL if every layer had this error
+  u2d2     0.0551 | 0.0526 | 0.0575 | 0.0192
+  u2d3     0.0291 | 0.0274 | 0.0307 | 0.0053
+  u2d4     0.0172 | 0.0156 | 0.0188 | 0.0018
+  u2dref   0.0102 | 0.0082 | 0.0122 | 0.0007
+  u3blend0.5d3blend0.5 0.0287 | 0.0273 | 0.0301 | 0.0052
+  u3blend0.5dref 0.0043 | 0.0032 | 0.0054 | 0.0001
+  u3d2     0.0542 | 0.0521 | 0.0564 | 0.0186
+  u3d3     0.0274 | 0.0263 | 0.0285 | 0.0048
+  u3d4     0.0144 | 0.0137 | 0.0152 | 0.0013
+  u3dref   0.0045 | 0.0035 | 0.0055 | 0.0001
+  u3sharedd3shared 0.0392 | 0.0399 | 0.0385 | 0.0102
+  u3shareddref 0.0049 | 0.0039 | 0.0058 | 0.0002
+  u4d2     0.0541 | 0.0520 | 0.0562 | 0.0186
+  u4d3     0.0271 | 0.0261 | 0.0281 | 0.0047
+  u4d4     0.0138 | 0.0133 | 0.0143 | 0.0012
+  u4dref   0.0022 | 0.0018 | 0.0027 | 0.0000
+  urefd2   0.0540 | 0.0520 | 0.0561 | 0.0185
+  urefd3   0.0270 | 0.0261 | 0.0280 | 0.0047
+  urefd3blend0.5 0.0283 | 0.0271 | 0.0296 | 0.0051
+  urefd3shared 0.0388 | 0.0397 | 0.0380 | 0.0100
+  urefd4   0.0136 | 0.0131 | 0.0141 | 0.0012
+quantising time: 12.3 s per expert (up + down) -> 55.3 GPU-hours for all 16,128 experts, 13.8 h on four nodes
+first matrix extras: {'tag': 'stock', 'matrix': 'up', 'K': 2, 'hess': 'routed', 'seconds': 9.42, 'proxy_err': 0.0001076962498624525, 'bpw': 2.0059, 'weight_rel_err': 0.28504452109336853, 'unpack_seconds': 0.012, 'pack_roundtrip_rel_diff': 0.0005322946235537529, 'pack_tensors': {'suh': [[8192], 'torch.float16'], 'svh': [[4096], 'torch.float16'], 'trellis': [[512, 256, 32], 'torch.int16'], 'mul1': [[], 'torch.int32']}, 'exl3_forward_ms_1row': 0.029, 'fp16_matmul_ms_1row': 0.301, 'exl3_forward_ms_16row': 0.054, 'fp16_matmul_ms_16row': 0.311}
